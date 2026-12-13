@@ -73,10 +73,10 @@ class Connection:
             names = ", ".join(repr(d.name) for d in devices)
             raise DeviceNotFoundError(f"Multiple devices found ({names}). Pass device_name to choose one.")
 
-        if device.v1_properties is None:
+        if device.v1_properties is None and device.b01_q7_properties is None:
             raise UnsupportedProtocolError(
                 f"Device {device.name!r} ({device.product.model}) does not use the V1 "
-                "protocol; only V1 vacuums are supported (yet)."
+                "protocol; only V1 and B01 Q7 vacuums are supported."
             )
         return device
 

@@ -1,6 +1,6 @@
 # roborock-mcp
 
-Unofficial Python stdio MCP server for Roborock vacuums (V1 protocol),
+Unofficial Python stdio MCP server for Roborock vacuums (V1 and B01 Q7 protocols),
 wrapping python-roborock 5.x's `roborock.devices` layer (DeviceManager +
 traits). Five tools: get_status, clean, get_rooms, get_history,
 get_maintenance.
@@ -23,8 +23,8 @@ get_maintenance.
 
 - **stdout is the MCP transport** — never print to stdout in server code; logging goes to stderr.
 - **No editable installs** (`pip install -e .` is unstable on Python 3.14); tests rely on `pythonpath = ["src", "."]` in pyproject.
-- `python-roborock` is pinned `>=5.28,<6`: 5.x removed the old `version_1_apis` module once already; verify trait APIs before bumping.
+- `python-roborock` is pinned `>=5.37.1,<6`: 5.x removed the old `version_1_apis` module once already; verify trait APIs before bumping.
 - `DeviceManager.get_devices()` and `.close()` are **async** (coroutines) — a sync-looking call site is a bug the offline fakes won't catch; confirm changes against the live smoke test.
 - Roborock enforces 2FA: the server never logs in by itself; it only reads the cache written by `python -m roborock_mcp.login`. Login/code requests are rate-limited — never add automatic login retries.
 - The `userdata.json` cache contains session tokens: treat as a secret, never log it, never commit it or any real account data (device ids, room names) into the repo or tests.
-- All in-code text is English. Keep docs generic (any V1 Roborock user), not tied to one person or model.
+- All in-code text is English. Keep docs generic (any supported Roborock user), not tied to one person or model.

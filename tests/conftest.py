@@ -71,6 +71,7 @@ class FakeDevice:
         self.product = SimpleNamespace(model=model)
         self.is_local_connected = True
         self.v1_properties = make_v1() if v1 else None
+        self.b01_q7_properties = None
 
 
 class FakeManager:

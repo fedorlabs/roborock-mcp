@@ -1,4 +1,5 @@
 # Never commit secrets
+.session/
 .env
 .env.*
 *.local
